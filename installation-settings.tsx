@@ -19,56 +19,8 @@ import {
   useThings,
 } from "@earendil-works/pi-roam/v1/web";
 import { ThingPages } from "@earendil-works/pi-roam/v1/web/kit";
+
 import { messages } from "./messages.ts";
-
-/** Every visible workspace's own plugin Settings forms, each shown once where its thing lives. */
-export function InstallationSettings() {
-  const places = useRolePlaces(PI_WORKSPACE, {});
-  const { t } = useMessages(messages);
-  if (places.kind === "failed") return <ErrorLine text={places.error} />;
-  if (places.kind === "unavailable") return <NotAvailable />;
-  if (places.kind === "loading") return null;
-  return (
-    <Stack gap="large" data-installation-settings="">
-      <Text>{t("intro")}</Text>
-      {places.rows.map((place) => (
-        <PlaceSettings key={place.workspace} place={place} />
-      ))}
-    </Stack>
-  );
-}
-
-/** The Settings things living at one workspace; inherited rows are left to their home workspace. */
-function PlaceSettings({ place }: { readonly place: RolePlaceRow }) {
-  const listed = useThings(place.workspace, { from: "here" });
-  const pages = useRegistry(ThingPages);
-  const text = useMessageText();
-  if (listed.kind === "failed") return <ErrorLine text={listed.error} />;
-  if (listed.kind === "unavailable") return <NotAvailable />;
-  if (listed.kind === "loading" || pages === undefined) return null;
-  const settings = listed.rows.flatMap((row) => {
-    const page = pages.get(row.kind)?.value;
-    if (page?.settings === undefined) return [];
-    const title = page.title === undefined ? row.kind : text(page.title);
-    return [{ row, title }];
-  });
-  if (settings.length === 0) return null;
-  const placeName =
-    place.path.map((part) => part.name).join(" / ") || place.name;
-  return (
-    <Stack gap="small" data-installation-settings-place={place.workspace}>
-      <Text>{placeName}</Text>
-      {settings.map(({ row, title }) => (
-        <SettingsThing
-          key={row.thing}
-          row={row}
-          title={title}
-          workspace={place.workspace}
-        />
-      ))}
-    </Stack>
-  );
-}
 
 /** One thing's registered Settings part, with its normal held and route state supplied by ThingPart. */
 function SettingsThing({
@@ -95,6 +47,70 @@ function SettingsThing({
         thing={row.thing}
         workspace={workspace}
       />
+    </Stack>
+  );
+}
+/** The Settings things living at one workspace; inherited rows are left to their home workspace. */
+function PlaceSettings({ place }: { readonly place: RolePlaceRow }) {
+  const listed = useThings(place.workspace, { from: "here" });
+  const pages = useRegistry(ThingPages);
+  const text = useMessageText();
+  if (listed.kind === "failed") {
+    return <ErrorLine text={listed.error} />;
+  }
+  if (listed.kind === "unavailable") {
+    return <NotAvailable />;
+  }
+  if (listed.kind === "loading" || pages === undefined) {
+    return null;
+  }
+  const settings = listed.rows.flatMap((row) => {
+    const page = pages.get(row.kind)?.value;
+    if (page?.settings === undefined) {
+      return [];
+    }
+    const title = page.title === undefined ? row.kind : text(page.title);
+    return [{ row, title }];
+  });
+  if (settings.length === 0) {
+    return null;
+  }
+  const placeName =
+    place.path.map((part) => part.name).join(" / ") || place.name;
+  return (
+    <Stack gap="small" data-installation-settings-place={place.workspace}>
+      <Text>{placeName}</Text>
+      {settings.map(({ row, title }) => (
+        <SettingsThing
+          key={row.thing}
+          row={row}
+          title={title}
+          workspace={place.workspace}
+        />
+      ))}
+    </Stack>
+  );
+}
+
+/** Every visible workspace's own plugin Settings forms, each shown once where its thing lives. */
+export function InstallationSettings() {
+  const places = useRolePlaces(PI_WORKSPACE, {});
+  const { t } = useMessages(messages);
+  if (places.kind === "failed") {
+    return <ErrorLine text={places.error} />;
+  }
+  if (places.kind === "unavailable") {
+    return <NotAvailable />;
+  }
+  if (places.kind === "loading") {
+    return null;
+  }
+  return (
+    <Stack gap="large" data-installation-settings="">
+      <Text>{t("intro")}</Text>
+      {places.rows.map((place) => (
+        <PlaceSettings key={place.workspace} place={place} />
+      ))}
     </Stack>
   );
 }

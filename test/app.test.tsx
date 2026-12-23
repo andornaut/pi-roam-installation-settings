@@ -2,6 +2,7 @@
 // permissions, kept files, routes, failures and unavailable places.
 import assert from "node:assert/strict";
 import { afterEach, it } from "node:test";
+
 import { Stack, Text } from "@earendil-works/elanor-react";
 import {
   BACKGROUND_CONTEXT as context,
@@ -20,8 +21,8 @@ import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import { ids } from "@earendil-works/pi-roam/v1/testing";
 import {
   type PageStandIns,
-  type PageStandInsOptions,
   pageStandIns,
+  type PageStandInsOptions,
   standIn,
   standInValue,
 } from "@earendil-works/pi-roam/v1/testing/page";
@@ -29,11 +30,12 @@ import {
   Apps,
   ErrorLine,
   SettingsIcon,
-  type ThingSettingsProps,
   thingPage,
+  type ThingSettingsProps,
   useAction,
 } from "@earendil-works/pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
+
 import { InstallationSettings } from "../installation-settings.tsx";
 import { InstallationSettingsApp } from "../plugin.ts";
 import web from "../web.tsx";
@@ -87,8 +89,8 @@ const PlainKind = testPlugin.thing("plain", {
 
 function TestSettingsForm({
   held,
-  readOnly,
   kept,
+  readOnly,
   route,
   thing,
 }: ThingSettingsProps<typeof TestSettingsKind, typeof SETTINGS_READ>) {
@@ -108,8 +110,9 @@ function TestSettingsForm({
         data-test-save={thing}
         disabled={edit === undefined}
         onClick={() => {
-          if (edit !== undefined)
+          if (edit !== undefined) {
             action.run((ctx) => edit.configure({ value: "after" }, ctx));
+          }
         }}
       >
         Save test value
@@ -184,7 +187,9 @@ async function opened(
       serve: [
         standIn(TestSettingsKind, ({ self, thing }) => {
           const current = values.get(thing);
-          if (current === undefined) throw new Error(`No value for ${thing}`);
+          if (current === undefined) {
+            throw new Error(`No value for ${thing}`);
+          }
           return {
             value: () => current.watch(self),
             configure: async ({ value }: { value: string }) => {

@@ -74,6 +74,7 @@ export default defineConfig(
       "@typescript-eslint/prefer-function-type": "error",
       "@typescript-eslint/no-invalid-void-type": "error",
       "@typescript-eslint/adjacent-overload-signatures": "error",
+      "@typescript-eslint/no-use-before-define": "error",
       "no-sequences": "error",
       "no-extra-label": "error",
       "no-lone-blocks": "error",
