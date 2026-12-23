@@ -122,7 +122,7 @@ Coverage uses the computed ESLint source configuration, typescript-eslint compil
 | correctness | noUnusedPrivateClassMembers              | covered        | no-unused-private-class-members                                                                                                 |
 | correctness | noUnusedVariables                        | covered        | @typescript-eslint/no-unused-vars                                                                                               |
 | correctness | noVoidElementsWithChildren               | covered        | react/void-dom-elements-no-children                                                                                             |
-| correctness | noVoidTypeReturn                         | dropped        | No equivalent rule in the approved ESLint toolchain                                                                             |
+| correctness | noVoidTypeReturn                         | dropped        | TypeScript accepts `return undefined` in an explicit void function, so it does not cover Biome's broader prohibition            |
 | correctness | useExhaustiveDependencies                | covered        | react-hooks/exhaustive-deps                                                                                                     |
 | correctness | useHookAtTopLevel                        | covered        | react-hooks/rules-of-hooks                                                                                                      |
 | correctness | useIsNan                                 | covered        | use-isnan                                                                                                                       |
@@ -146,7 +146,7 @@ Coverage uses the computed ESLint source configuration, typescript-eslint compil
 | style       | useExportType                            | dropped        | @typescript-eslint/consistent-type-exports requires type information; recipe v2 uses the untyped workspace-kit configuration    |
 | style       | useImportType                            | covered        | @typescript-eslint/consistent-type-imports                                                                                      |
 | style       | useLiteralEnumMembers                    | covered        | @typescript-eslint/prefer-literal-enum-member                                                                                   |
-| style       | useNodejsImportProtocol                  | dropped        | No enabled equivalent in the computed source configuration                                                                      |
+| style       | useNodejsImportProtocol                  | dropped        | `import-x/no-nodejs-modules` forbids built-ins rather than requiring the `node:` prefix; no equivalent enabled                  |
 | style       | useShorthandFunctionType                 | covered        | @typescript-eslint/prefer-function-type                                                                                         |
 | style       | useTemplate                              | covered        | prefer-template                                                                                                                 |
 | suspicious  | noApproximativeNumericConstant           | dropped        | No equivalent rule in the approved ESLint toolchain                                                                             |
@@ -230,13 +230,13 @@ Coverage uses the computed ESLint source configuration, typescript-eslint compil
 - `complexity/useSimpleNumberKeys`: No equivalent rule in the approved ESLint toolchain.
 - `correctness/noConstantMathMinMaxClamp`: No equivalent rule in the approved ESLint toolchain.
 - `correctness/noStringCaseMismatch`: No equivalent rule in the approved ESLint toolchain.
-- `correctness/noVoidTypeReturn`: No equivalent rule in the approved ESLint toolchain.
+- `correctness/noVoidTypeReturn`: TypeScript accepts `return undefined` in an explicit void function, so it does not cover Biome's broader prohibition; this remains a gap.
 - `correctness/useReactAsyncServerFunction`: No enabled equivalent in the computed source configuration.
 - `performance/noAccumulatingSpread`: No equivalent rule in the approved ESLint toolchain.
 - `performance/noDynamicNamespaceImportAccess`: No equivalent rule in the approved ESLint toolchain.
 - `performance/useDomNodeTextContent`: No equivalent rule in the approved ESLint toolchain.
 - `style/useExportType`: @typescript-eslint/consistent-type-exports requires type information; recipe v2 uses the untyped workspace-kit configuration.
-- `style/useNodejsImportProtocol`: No enabled equivalent in the computed source configuration.
+- `style/useNodejsImportProtocol`: `import-x/no-nodejs-modules` forbids built-in modules rather than requiring the `node:` prefix, so it is not an equivalent; this remains a gap.
 - `suspicious/noApproximativeNumericConstant`: No equivalent rule in the approved ESLint toolchain.
 - `suspicious/noConstEnum`: No equivalent rule in the approved ESLint toolchain.
 - `suspicious/noDocumentCookie`: No equivalent rule in the approved ESLint toolchain.
