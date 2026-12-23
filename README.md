@@ -5,7 +5,7 @@
 
 A central Pi Roam app for plugin settings, built entirely with public plugin APIs. It does not modify Pi Roam core.
 
-## Behavior
+## Features
 
 - Adds a listed **Installation Settings** app through `appView`.
 - Discovers workspaces visible to the signed-in person with `useRolePlaces`.
@@ -13,7 +13,7 @@ A central Pi Roam app for plugin settings, built entirely with public plugin API
 - Discovers kinds with a registered Settings part through `ThingPages`; runtime thing and provider ids are never hardcoded.
 - Renders each form with the public `ThingPart part="Settings"` renderer used by Pi Roam's own Settings face. The registered form therefore keeps its normal hold, loading, permission, kept-file read-only and route behavior.
 
-The app centralizes existing Settings things. It does **not** change a plugin's storage scope: a plugin using per-person `MyPreferences` or `preferenceView` must separately migrate to an installation-scoped Settings thing before its form can appear here. Existing values and ids must be preserved explicitly by that plugin's migration.
+The app centralizes existing Settings things without changing their storage scope. Installation-scoped Settings things appear here; per-person `MyPreferences` and `preferenceView` values remain outside this app.
 
 ## Requirements
 
@@ -28,11 +28,26 @@ With Pi Roam running, install the plugin from this repository. The command asks 
 pi-roam plugin install git:github.com/andornaut/pi-roam-installation-settings
 ```
 
-Restart Pi Roam if the Plugins page requests it. A foreground server started with `pi-roam server` must be restarted by its operator. Installation and any settings migration are separate actions.
+Restart Pi Roam if the Plugins page requests it. A foreground server started with `pi-roam server` must be restarted by its operator.
+
+## Configuration
+
+The app adds no settings store of its own. Each embedded form reads and writes the Settings thing owned by its plugin, using that plugin's normal validation and access checks. Runtime thing and provider ids are discovered rather than configured here.
+
+## Usage
+
+1. Open the listed **Installation Settings** app.
+2. Find the workspace where the Settings thing lives. Inherited things appear once at their home workspace, not again below it.
+3. Use the embedded form's normal controls to read or edit its values. Holding, permissions, kept-file read-only behavior and routes remain those of the registered plugin form.
 
 ## Privacy and safety
 
 The app reads workspace paths, thing list rows and the same Settings values as the forms it embeds. It keeps no settings store of its own and makes no external network requests. Each embedded form retains its plugin's own access checks and validation.
+
+## Limitations
+
+- Only things whose kind has a registered Settings part appear.
+- Workspaces and things unavailable to the signed-in person are not shown.
 
 ## Developing
 
@@ -54,6 +69,13 @@ npm run format
 npm run check
 npm test
 npm run test:page
+```
+
+To install from a local checkout instead of the repository URL:
+
+```bash
+npm install --ignore-scripts
+pi-roam plugin install .
 ```
 
 ## License
