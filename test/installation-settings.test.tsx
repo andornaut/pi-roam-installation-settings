@@ -135,6 +135,7 @@ const testWeb = defineFacet((_host, self) => {
 type Tree = NonNullable<PageStandInsOptions["tree"]>;
 type Things = NonNullable<Tree["things"]>;
 type Value = ReturnType<typeof standInValue<string>>;
+type Configure = (value: string, current: Value) => Promise<{ value: string }>;
 
 const pi = ids.workspace("pi");
 const child = ids.workspace("child");
@@ -173,6 +174,10 @@ async function opened(
   tree: Tree,
   values: ReadonlyMap<string, Value>,
   prepare?: (on: PageStandIns) => void,
+  configure: Configure = async (value, current) => {
+    current.set(value);
+    return { value: current.value };
+  },
 ): Promise<PageStandIns> {
   page = await pageStandIns(
     {
@@ -192,10 +197,8 @@ async function opened(
           }
           return {
             value: () => current.watch(self),
-            configure: async ({ value }: { value: string }) => {
-              current.set(value);
-              return { value: current.value };
-            },
+            configure: async ({ value }: { value: string }) =>
+              configure(value, current),
           };
         }),
       ],
@@ -218,6 +221,21 @@ const section = (thing: string) =>
   );
 const save = (thing: string) =>
   document.querySelector<HTMLButtonElement>(`[data-test-save="${thing}"]`);
+
+// DOM waitFor can stay pending when a stand-in removes the observed subtree, so poll with real timers.
+async function waitForRemoval(thing: string, attempt = 0): Promise<void> {
+  if (form(thing) === null) {
+    return;
+  }
+  if (attempt === 40) {
+    assert.equal(form(thing), null);
+    return;
+  }
+  await new Promise((resolve) => {
+    setTimeout(resolve, 50);
+  });
+  await waitForRemoval(thing, attempt + 1);
+}
 
 it("registers a listed central app without a route of its own", () => {
   const contributions: [unknown, unknown][] = [];
@@ -339,6 +357,32 @@ it("reuses the registered form's held value and write path", async () => {
   assert.deepEqual(on.errors, []);
 });
 
+it("shows a registered form's validation failure without writing", async () => {
+  const current = standInValue<string>("before");
+  const on = await opened(
+    root([
+      {
+        thing: rootSettings,
+        kind: TestSettingsKind.name,
+        name: "Root settings",
+        ticks: ["read", "edit"],
+      },
+    ]),
+    new Map([[rootSettings, current]]),
+    undefined,
+    async () => {
+      throw new Error("Value rejected");
+    },
+  );
+  await waitFor(() =>
+    assert.equal(form(rootSettings)?.textContent?.includes("before"), true),
+  );
+  await on.user.click(save(rootSettings)!);
+  await on.screen.findByText("Value rejected");
+  assert.equal(current.value, "before");
+  assert.deepEqual(on.errors, []);
+});
+
 it("preserves permission, kept-file and route state", async () => {
   const kept: KeptFrom = {
     keeper: testPlugin.name,
@@ -374,6 +418,25 @@ it("preserves permission, kept-file and route state", async () => {
     assert.equal(save(thing)?.disabled, true);
   }
   assert.equal(form(keptSettings)?.dataset.keptFile, "pi.json");
+  assert.deepEqual(on.errors, []);
+});
+
+it("omits a thing when its read tick is revoked", async () => {
+  const on = await opened(
+    root([
+      {
+        thing: rootSettings,
+        kind: TestSettingsKind.name,
+        name: "Root settings",
+        ticks: ["read", "edit"],
+      },
+    ]),
+    new Map([[rootSettings, standInValue<string>("root")]]),
+  );
+  await waitFor(() => assert.notEqual(form(rootSettings), null));
+  on.behavior.setTicks(rootSettings, []);
+  await waitForRemoval(rootSettings);
+  assert.equal(section(rootSettings), null);
   assert.deepEqual(on.errors, []);
 });
 

@@ -34,6 +34,27 @@ Restart Pi Roam if the Plugins page requests it. A foreground server started wit
 
 The app adds no settings store of its own. Each embedded form reads and writes the Settings thing owned by its plugin, using that plugin's normal validation and access checks. Runtime thing and provider ids are discovered rather than configured here.
 
+### For plugin authors
+
+For an appropriate installation- or workspace-scoped Settings thing, register its kind's Settings part through public `thingPage`. The central app discovers a kind only when its `ThingPages` entry has `settings`; `status` or `configuration` alone does not qualify.
+
+```tsx
+const SETTINGS_READ = ["value"] as const;
+
+thingPage(self, MySettingsKind, {
+  title: messages.message("kindTitle"),
+  icon: SettingsIcon,
+  views: [],
+  settings: { component: MySettingsForm, read: SETTINGS_READ },
+});
+```
+
+- Create a thing of that kind in a workspace the person can see; registration alone shows nothing. The app lists each workspace's own things with `from: "here"`, so inherited things appear once at their home workspace and unavailable workspaces and things are omitted.
+- The form receives `held`, `readOnly`, `kept` and `route`. Gate every control on its normal tick (`held.can.<tick>`), honor `readOnly` and `kept`, and preserve validation, locks and routes. `read` is optional and names state members; it is not an access grant.
+- Preserve the existing storage scope and ids. Do not add a parallel store, hardcode runtime thing or provider ids, or bypass kept-file read-only behavior. The central app changes no storage scope and makes no external requests.
+- Keep credentials, tokens, keys, auth fields and secret values out. Use the owning plugin's existing secret-reference mechanism where appropriate. Per-person `MyPreferences` and `preferenceView` values, sensitive machine-local paths, internal runtime state and read-only catalog data also stay out.
+- Test home-workspace and inherited discovery, kinds without Settings, ticks and permissions, validation rejection, kept/read-only/route behavior, and unavailable or failed workspaces, things and lists.
+
 ## Usage
 
 1. Open the listed **Installation Settings** app.
