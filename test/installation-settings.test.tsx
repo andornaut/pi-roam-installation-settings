@@ -279,6 +279,36 @@ it("shows each Settings thing once at its home workspace and ignores kinds witho
   assert.deepEqual(on.errors, []);
 });
 
+it("renders matching Settings titles once and preserves distinct thing names", async () => {
+  const matching = ids.thing("matching-settings", TestSettingsKind);
+  const distinct = ids.thing("distinct-settings", TestSettingsKind);
+  const on = await opened(
+    root([
+      {
+        thing: matching,
+        kind: TestSettingsKind.name,
+        name: "Test settings",
+        ticks: ["read", "edit"],
+      },
+      {
+        thing: distinct,
+        kind: TestSettingsKind.name,
+        name: "Other settings",
+        ticks: ["read", "edit"],
+      },
+    ]),
+    new Map([
+      [matching, standInValue<string>("matching")],
+      [distinct, standInValue<string>("distinct")],
+    ]),
+  );
+  await waitFor(() => assert.equal(forms().length, 2));
+  await on.screen.findByText("Test settings");
+  await on.screen.findByText("Test settings — Other settings");
+  assert.equal(on.screen.queryByText("Test settings — Test settings"), null);
+  assert.deepEqual(on.errors, []);
+});
+
 it("reuses the registered form's held value and write path", async () => {
   const current = standInValue<string>("before");
   const on = await opened(

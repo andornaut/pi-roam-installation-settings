@@ -103,9 +103,7 @@ function SettingsThing({
       data-installation-settings-kind={row.kind}
       data-installation-settings-thing={row.thing}
     >
-      <Text>
-        {title} — {row.name}
-      </Text>
+      <Text>{title === row.name ? title : `${title} — ${row.name}`}</Text>
       <ThingPart
         part="Settings"
         readOnly={row.from !== null}
