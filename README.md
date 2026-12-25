@@ -32,6 +32,8 @@ Restart Pi Roam if the Plugins page requests it. A foreground server started wit
 
 This is a Pi Roam plugin. `pi install` does not load it into the `pi` CLI.
 
+For status, updates, and verification, see Pi Roam's existing plugin command help with `pi-roam --help`.
+
 ## Configuration
 
 The app adds no settings store of its own. Each embedded form reads and writes the Settings thing owned by its plugin, using that plugin's normal validation and access checks. Runtime thing and provider ids are discovered rather than configured here.
