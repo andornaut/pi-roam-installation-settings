@@ -1,6 +1,6 @@
 # Installation Settings
 
-[![Test](https://github.com/andornaut/pi-roam-installation-settings/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/andornaut/pi-roam-installation-settings/actions/workflows/test.yml)
+[![Test](https://github.com/andornaut/pi-roam-plugin-settings/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/andornaut/pi-roam-plugin-settings/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/license/MIT)
 
 A central Pi Roam app for plugin settings, built entirely with public plugin APIs. It does not modify Pi Roam core.
@@ -25,7 +25,7 @@ The app centralizes existing Settings things without changing their storage scop
 With Pi Roam running, install the plugin from this repository. The command asks for confirmation; noninteractive use requires `--yes`:
 
 ```bash
-pi-roam plugin install git:github.com/andornaut/pi-roam-installation-settings
+pi-roam plugin install git:github.com/andornaut/pi-roam-plugin-settings
 ```
 
 Restart Pi Roam if the Plugins page requests it. A foreground server started with `pi-roam server` must be restarted by its operator.

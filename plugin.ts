@@ -5,9 +5,9 @@ import { plugin } from "@earendil-works/pi-roam/v1";
 
 /** The maker of the plugin's names. */
 export const piRoamInstallationSettingsPlugin = plugin(
-  "pi-roam-installation-settings",
+  "pi-roam-plugin-settings",
 );
 
-/** The central Installation Settings app (`pi-roam-installation-settings.app`). */
+/** The central Installation Settings app (`pi-roam-plugin-settings.app`). */
 export const InstallationSettingsApp =
   piRoamInstallationSettingsPlugin.app("app");

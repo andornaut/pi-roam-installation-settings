@@ -186,7 +186,7 @@ async function opened(
       kinds: [TestSettingsKind, PlainKind],
       workspaceKinds: [SessionWorkspace],
       facets: [
-        { name: "pi-roam-installation-settings", facet: web },
+        { name: "pi-roam-plugin-settings", facet: web },
         { name: testPlugin.name, facet: testWeb },
       ],
       serve: [
