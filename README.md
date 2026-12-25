@@ -3,7 +3,7 @@
 [![Test](https://github.com/andornaut/pi-roam-plugin-settings/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/andornaut/pi-roam-plugin-settings/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/license/MIT)
 
-Pi Roam plugin that shows the settings of every plugin in one app. It uses only public plugin APIs and does not modify Pi Roam core.
+Pi Roam plugin that shows the settings of every plugin in one app.
 
 ## Features
 
@@ -36,7 +36,7 @@ For status, updates, and verification, see Pi Roam's existing plugin command hel
 
 ## Configuration
 
-The app adds no settings store of its own. Each embedded form reads and writes the Settings thing owned by its plugin, using that plugin's normal validation and access checks. Runtime thing and provider ids are discovered rather than configured here.
+Each embedded form reads and writes the Settings thing owned by its plugin, using that plugin's normal validation and access checks.
 
 ### For plugin authors
 
@@ -53,7 +53,7 @@ thingPage(self, MySettingsKind, {
 });
 ```
 
-- Create a thing of that kind in a live workspace where the person has a role; registration alone shows nothing. The app lists each workspace's own things with `from: "here"`, so inherited things appear once at their home workspace and unavailable workspaces and things are omitted.
+- Create a thing of that kind in a live workspace where the person has a role; registration alone shows nothing.
 - The form receives `held`, `readOnly`, `kept` and `route`. Gate every control on its normal tick (`held.can.<tick>`), honor `readOnly` and `kept`, and preserve validation, locks and routes. `read` is optional and names state members; it is not an access grant.
 - Preserve the existing storage scope and ids. Do not add a parallel store, hardcode runtime thing or provider ids, or bypass kept-file read-only behavior.
 - Keep credentials, tokens, keys, auth fields and secret values out. Use the owning plugin's existing secret-reference mechanism where appropriate. Per-person `MyPreferences` and `preferenceView` values, sensitive machine-local paths, internal runtime state and read-only catalog data also stay out.
