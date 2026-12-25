@@ -1,5 +1,3 @@
-// The central app on page stand-ins: real registry and ThingPart rendering, home-workspace deduplication, held writes,
-// permissions, kept files, routes, failures and unavailable places.
 import assert from "node:assert/strict";
 import { afterEach, it } from "node:test";
 
@@ -221,6 +219,9 @@ const section = (thing: string) =>
   );
 const save = (thing: string) =>
   document.querySelector<HTMLButtonElement>(`[data-test-save="${thing}"]`);
+const emptyMessage =
+  "No plugin settings are available in the workspaces you can access. A registered Settings part and an " +
+  "accessible Settings thing are required.";
 
 // DOM waitFor can stay pending when a stand-in removes the observed subtree, so poll with real timers.
 async function waitForRemoval(thing: string, attempt = 0): Promise<void> {
@@ -253,6 +254,55 @@ it("registers a listed central app without a route of its own", () => {
   assert.equal(apps?.[0]?.route, undefined);
 });
 
+it("shows one empty state only after every workspace list is ready", async () => {
+  const on = await opened(
+    root([], [childPlace([])]),
+    new Map<string, Value>(),
+    (standing) => standing.frames.gate("pi.things.things-list"),
+  );
+  await waitFor(() => assert.notEqual(on.frames.held().length, 0));
+  assert.equal(on.screen.queryAllByText(emptyMessage).length, 0);
+  on.frames.release();
+  await on.screen.findByText(emptyMessage);
+  assert.equal(on.screen.getAllByText(emptyMessage).length, 1);
+  assert.equal(forms().length, 0);
+  assert.deepEqual(on.errors, []);
+});
+
+it("shows the empty state for an admitted inert thing-only viewer", async () => {
+  const on = await opened(
+    {
+      workspace: pi,
+      kind: ids.kind("pi.things.pi"),
+      name: "Root",
+      ticks: "inert",
+      things: [
+        {
+          thing: rootSettings,
+          kind: TestSettingsKind.name,
+          name: "Root settings",
+          ticks: ["read"],
+        },
+      ],
+    },
+    new Map([[rootSettings, standInValue<string>("root")]]),
+  );
+  await on.screen.findByText(emptyMessage);
+  assert.equal(on.screen.getAllByText(emptyMessage).length, 1);
+  assert.equal(form(rootSettings), null);
+  assert.deepEqual(on.errors, []);
+});
+
+it("does not show an empty state when places are unavailable", async () => {
+  const on = await opened(
+    { ...root([]), ticks: "none" as const },
+    new Map<string, Value>(),
+  );
+  await on.screen.findByText("Not available");
+  assert.equal(on.screen.queryAllByText(emptyMessage).length, 0);
+  assert.deepEqual(on.errors, []);
+});
+
 it("shows each Settings thing once at its home workspace and ignores kinds without Settings", async () => {
   const on = await opened(
     root(
@@ -283,6 +333,7 @@ it("shows each Settings thing once at its home workspace and ignores kinds witho
   );
   assert.equal(forms().length, 0, "forms wait for their registry and holds");
   await waitFor(() => assert.equal(forms().length, 2));
+  assert.equal(on.screen.queryAllByText(emptyMessage).length, 0);
   assert.equal(form(rootSettings)?.textContent?.includes("root"), true);
   assert.equal(form(childSettings)?.textContent?.includes("child"), true);
   assert.equal(section(plain), null);

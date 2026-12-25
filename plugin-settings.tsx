@@ -3,15 +3,18 @@
 // route behavior.
 import { Stack, Text } from "@earendil-works/elanor-react";
 import {
+  NO_KIND,
   PI_WORKSPACE,
   type RolePlaceRow,
   type ThingListRow,
+  ThingsList,
   type WorkspaceId,
 } from "@earendil-works/pi-roam/v1";
 import {
   ErrorLine,
   NotAvailable,
   ThingPart,
+  useHeldEach,
   useMessages,
   useMessageText,
   useRegistry,
@@ -22,10 +25,24 @@ import { ThingPages } from "@earendil-works/pi-roam/v1/web/kit";
 
 import { messages } from "./messages.ts";
 
-/** Every visible workspace's own plugin Settings forms, each shown once where its thing lives. */
+const LIST = ["list"] as const;
+
 export function PluginSettings() {
   const places = useRolePlaces(PI_WORKSPACE, {});
   const { t } = useMessages(messages);
+  const pages = useRegistry(ThingPages);
+  // Aggregate the same public lists so the central empty state waits for every visible place.
+  const lists = useHeldEach(
+    ThingsList,
+    places.kind === "ready"
+      ? places.rows.map((place) => ({
+          from: "here" as const,
+          kind: NO_KIND,
+          workspace: place.workspace,
+        }))
+      : [],
+    LIST,
+  );
   if (places.kind === "failed") {
     return <ErrorLine text={places.error} />;
   }
@@ -35,9 +52,20 @@ export function PluginSettings() {
   if (places.kind === "loading") {
     return null;
   }
+  const empty =
+    pages !== undefined &&
+    lists.length === places.rows.length &&
+    lists.every(
+      (hold) =>
+        hold.kind === "ready" &&
+        hold.held.data.list.rows.every(
+          (row) => pages.get(row.kind)?.value?.settings === undefined,
+        ),
+    );
   return (
     <Stack gap="large" data-plugin-settings="">
       <Text>{t("intro")}</Text>
+      {empty ? <Text>{t("empty")}</Text> : null}
       {places.rows.map((place) => (
         <PlaceSettings key={place.workspace} place={place} />
       ))}
@@ -87,7 +115,6 @@ function PlaceSettings({ place }: { readonly place: RolePlaceRow }) {
   );
 }
 
-/** One thing's registered Settings part, with its normal held and route state supplied by ThingPart. */
 function SettingsThing({
   row,
   title,

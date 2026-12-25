@@ -120,8 +120,8 @@ _stock_container() {
         if [[ ${mode} == source ]]; then mounts+=(--mount "type=bind,source=${stock_source},target=/source,readonly"); fi
     fi
     if [[ -n ${STOCK_OUTPUT_DIR:-} ]]; then
-        mkdir -p -- "${STOCK_OUTPUT_DIR}"
-        chmod 1777 -- "${STOCK_OUTPUT_DIR}"
+        # A newly created output directory gets mode 1777; an existing directory keeps its mode.
+        [[ -d ${STOCK_OUTPUT_DIR} ]] || { mkdir -p -- "${STOCK_OUTPUT_DIR}" && chmod 1777 -- "${STOCK_OUTPUT_DIR}"; }
         mounts+=(--mount "type=bind,source=${STOCK_OUTPUT_DIR},target=/outputs")
     fi
     stock_remove_container

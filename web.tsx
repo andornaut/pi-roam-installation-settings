@@ -1,4 +1,3 @@
-// The central Plugin Settings app and its texts.
 import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
 import { appView, SettingsIcon } from "@earendil-works/pi-roam/v1/web";
 

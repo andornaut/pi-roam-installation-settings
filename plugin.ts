@@ -3,7 +3,6 @@
 
 import { plugin } from "@earendil-works/pi-roam/v1";
 
-/** The maker of the plugin's names. */
 export const piRoamPluginSettingsPlugin = plugin("pi-roam-plugin-settings");
 
 /** The central Plugin Settings app (`pi-roam-plugin-settings.app`). */
