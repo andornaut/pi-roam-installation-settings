@@ -3,7 +3,7 @@
 [![Test](https://github.com/andornaut/pi-roam-plugin-settings/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/andornaut/pi-roam-plugin-settings/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/license/MIT)
 
-A central Pi Roam app for plugin settings, built entirely with public plugin APIs. It does not modify Pi Roam core.
+Pi Roam plugin that shows the settings of every plugin in one app. It uses only public plugin APIs and does not modify Pi Roam core.
 
 ## Features
 
@@ -22,15 +22,15 @@ The app centralizes existing Settings things without changing their storage scop
 
 ## Installation
 
-With Pi Roam running, install the plugin from this repository. The command asks for confirmation; noninteractive use requires `--yes`:
+With Pi Roam running, install the plugin. The command asks for confirmation; noninteractive use requires `--yes`:
 
 ```bash
-pi-roam plugin install git:github.com/andornaut/pi-roam-plugin-settings
+pi-roam plugin install npm:@andornaut/pi-roam-plugin-settings
 ```
 
 Restart Pi Roam if the Plugins page requests it. A foreground server started with `pi-roam server` must be restarted by its operator.
 
-For status, updates, and verification, see Pi Roam's existing plugin command help with `pi-roam --help`.
+This is a Pi Roam plugin. `pi install` does not load it into the `pi` CLI.
 
 ## Configuration
 
@@ -76,7 +76,7 @@ The app reads workspace paths, thing list rows and the same Settings values as t
 
 ## Developing
 
-Requires GNU Make, Bash, POSIX awk, Git, GNU coreutils/findutils and Docker. CI uses Docker `29.10.2`. Container checks follow the [container check contract](./docs/container-checks.md).
+Requires Node.js `26.15.1` or later, GNU Make, Bash, Git, GNU coreutils/findutils, POSIX awk and Docker. CI uses Docker `29.10.2`. Container checks follow the [container check contract](./docs/container-checks.md).
 
 ```bash
 make check  # Static checks, all tests, markdownlint, ShellCheck and package dry run
@@ -85,7 +85,7 @@ make test   # Unit and browser tests
 make build  # Package dry run
 ```
 
-To install from a local checkout instead of the repository URL:
+To install from a local checkout:
 
 ```bash
 npm install --ignore-scripts

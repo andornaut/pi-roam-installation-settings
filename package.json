@@ -1,8 +1,9 @@
 {
   "name": "@andornaut/pi-roam-plugin-settings",
   "version": "0.1.0",
-  "description": "A central app that reuses every plugin's registered Settings form at the workspace where its thing lives.",
+  "description": "Pi Roam plugin that shows the settings of every plugin in one app.",
   "license": "MIT",
+  "author": "andornaut",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/andornaut/pi-roam-plugin-settings.git"
@@ -11,10 +12,15 @@
     "url": "https://github.com/andornaut/pi-roam-plugin-settings/issues"
   },
   "homepage": "https://github.com/andornaut/pi-roam-plugin-settings#readme",
+  "publishConfig": {
+    "access": "public"
+  },
   "keywords": [
+    "pi-package",
     "pi-roam",
-    "plugin",
-    "settings"
+    "pi-roam-plugin",
+    "settings",
+    "configuration"
   ],
   "type": "module",
   "exports": {
