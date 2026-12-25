@@ -1,6 +1,6 @@
 {
   "name": "@andornaut/pi-roam-plugin-settings",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Pi Roam plugin that shows the settings of every plugin in one app.",
   "license": "MIT",
   "author": "andornaut",
