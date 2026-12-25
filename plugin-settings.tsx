@@ -1,4 +1,4 @@
-// The central Plugin Settings app. It finds each Settings thing where it lives and delegates to ThingPart, the
+// The central Plugin settings app. It finds each Settings thing where it lives and delegates to ThingPart, the
 // same public renderer Pi Roam's own Settings face uses, so the registered form keeps its hold, access, kept-file and
 // route behavior.
 import { Stack, Text } from "@earendil-works/elanor-react";

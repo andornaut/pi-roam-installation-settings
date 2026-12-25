@@ -2,6 +2,6 @@
   "$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
   "name": "andornaut.plugin-settings",
   "version": "0.1.0",
-  "title": "Plugin Settings",
+  "title": "Plugin settings",
   "description": "Pi Roam plugin that shows the settings of every plugin in one app."
 }

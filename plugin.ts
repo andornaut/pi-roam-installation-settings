@@ -5,5 +5,5 @@ import { plugin } from "@earendil-works/pi-roam/v1";
 
 export const piRoamPluginSettingsPlugin = plugin("andornaut.plugin-settings");
 
-/** The central Plugin Settings app (`andornaut.plugin-settings.app`). */
+/** The central Plugin settings app (`andornaut.plugin-settings.app`). */
 export const PluginSettingsApp = piRoamPluginSettingsPlugin.app("app");

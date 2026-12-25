@@ -2,7 +2,7 @@ import { piRoamPluginSettingsPlugin } from "./plugin.ts";
 
 export const messages = piRoamPluginSettingsPlugin.messages({
   en: {
-    app: "Plugin Settings",
+    app: "Plugin settings",
     empty:
       "No plugin settings are available in the workspaces you can access. A registered Settings part and an " +
       "accessible Settings thing are required.",

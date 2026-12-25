@@ -1,4 +1,4 @@
-# Plugin Settings
+# Plugin settings
 
 [![Test](https://github.com/andornaut/pi-roam-plugin-settings/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/andornaut/pi-roam-plugin-settings/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/license/MIT)
@@ -7,7 +7,7 @@ Pi Roam plugin that shows the settings of every plugin in one app.
 
 ## Features
 
-- Adds a listed **Plugin Settings** app through `appView`.
+- Adds a listed **Plugin settings** app through `appView`.
 - Discovers live workspaces where the signed-in person has a role with `useRolePlaces`.
 - Lists each workspace's own things with `useThings(..., { from: "here" })`, so an inherited thing is shown once at its home workspace rather than duplicated below it.
 - Discovers kinds with a registered Settings part through `ThingPages`; runtime thing and provider ids are never hardcoded.
@@ -31,8 +31,6 @@ pi-roam plugin install npm:@andornaut/pi-roam-plugin-settings
 Restart Pi Roam if the Plugins page requests it. A foreground server started with `pi-roam server` must be restarted by its operator.
 
 This is a Pi Roam plugin. `pi install` does not load it into the `pi` CLI.
-
-For status, updates, and verification, see Pi Roam's existing plugin command help with `pi-roam --help`.
 
 ## Configuration
 
@@ -61,7 +59,7 @@ thingPage(self, MySettingsKind, {
 
 ## Usage
 
-1. Open the listed **Plugin Settings** app.
+1. Open the listed **Plugin settings** app.
 2. Find the workspace where the Settings thing lives.
 3. Use the embedded form's normal controls to read or edit its values.
 
