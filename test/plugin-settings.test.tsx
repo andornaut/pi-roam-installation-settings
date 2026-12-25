@@ -36,11 +36,11 @@ import {
 } from "@earendil-works/pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 
-import { InstallationSettings } from "../installation-settings.tsx";
-import { InstallationSettingsApp } from "../plugin.ts";
+import { PluginSettingsApp } from "../plugin.ts";
+import { PluginSettings } from "../plugin-settings.tsx";
 import web from "../web.tsx";
 
-const testPlugin = plugin("test.installation-settings");
+const testPlugin = plugin("test.plugin-settings");
 const testMessages = testPlugin.messages({
   en: {
     read: "Read test settings",
@@ -206,7 +206,7 @@ async function opened(
     context,
   );
   prepare?.(page);
-  page.render(<InstallationSettings />);
+  page.render(<PluginSettings />);
   return page;
 }
 
@@ -217,7 +217,7 @@ const form = (thing: string) =>
   document.querySelector<HTMLElement>(`[data-test-settings-form="${thing}"]`);
 const section = (thing: string) =>
   document.querySelector<HTMLElement>(
-    `[data-installation-settings-thing="${thing}"]`,
+    `[data-plugin-settings-thing="${thing}"]`,
   );
 const save = (thing: string) =>
   document.querySelector<HTMLButtonElement>(`[data-test-save="${thing}"]`);
@@ -248,7 +248,7 @@ it("registers a listed central app without a route of its own", () => {
   const apps = contributions.find(([registry]) => registry === Apps)?.[1] as
     readonly { id: string; listed: boolean; route: unknown }[] | undefined;
   assert.equal(apps?.length, 1);
-  assert.equal(apps?.[0]?.id, InstallationSettingsApp);
+  assert.equal(apps?.[0]?.id, PluginSettingsApp);
   assert.equal(apps?.[0]?.listed, true);
   assert.equal(apps?.[0]?.route, undefined);
 });
@@ -287,9 +287,8 @@ it("shows each Settings thing once at its home workspace and ignores kinds witho
   assert.equal(form(childSettings)?.textContent?.includes("child"), true);
   assert.equal(section(plain), null);
   assert.equal(
-    document.querySelectorAll(
-      `[data-installation-settings-thing="${rootSettings}"]`,
-    ).length,
+    document.querySelectorAll(`[data-plugin-settings-thing="${rootSettings}"]`)
+      .length,
     1,
     "the root thing is not repeated as an inherited child row",
   );

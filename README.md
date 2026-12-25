@@ -1,4 +1,4 @@
-# Installation Settings
+# Plugin Settings
 
 [![Test](https://github.com/andornaut/pi-roam-plugin-settings/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/andornaut/pi-roam-plugin-settings/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/license/MIT)
@@ -7,7 +7,7 @@ A central Pi Roam app for plugin settings, built entirely with public plugin API
 
 ## Features
 
-- Adds a listed **Installation Settings** app through `appView`.
+- Adds a listed **Plugin Settings** app through `appView`.
 - Discovers workspaces visible to the signed-in person with `useRolePlaces`.
 - Lists each workspace's own things with `useThings(..., { from: "here" })`, so an inherited thing is shown once at its home workspace rather than duplicated below it.
 - Discovers kinds with a registered Settings part through `ThingPages`; runtime thing and provider ids are never hardcoded.
@@ -57,7 +57,7 @@ thingPage(self, MySettingsKind, {
 
 ## Usage
 
-1. Open the listed **Installation Settings** app.
+1. Open the listed **Plugin Settings** app.
 2. Find the workspace where the Settings thing lives. Inherited things appear once at their home workspace, not again below it.
 3. Use the embedded form's normal controls to read or edit its values. Holding, permissions, kept-file read-only behavior and routes remain those of the registered plugin form.
 

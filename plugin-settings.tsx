@@ -1,4 +1,4 @@
-// The central Installation Settings app. It finds each Settings thing where it lives and delegates to ThingPart, the
+// The central Plugin Settings app. It finds each Settings thing where it lives and delegates to ThingPart, the
 // same public renderer Pi Roam's own Settings face uses, so the registered form keeps its hold, access, kept-file and
 // route behavior.
 import { Stack, Text } from "@earendil-works/elanor-react";
@@ -23,7 +23,7 @@ import { ThingPages } from "@earendil-works/pi-roam/v1/web/kit";
 import { messages } from "./messages.ts";
 
 /** Every visible workspace's own plugin Settings forms, each shown once where its thing lives. */
-export function InstallationSettings() {
+export function PluginSettings() {
   const places = useRolePlaces(PI_WORKSPACE, {});
   const { t } = useMessages(messages);
   if (places.kind === "failed") {
@@ -36,7 +36,7 @@ export function InstallationSettings() {
     return null;
   }
   return (
-    <Stack gap="large" data-installation-settings="">
+    <Stack gap="large" data-plugin-settings="">
       <Text>{t("intro")}</Text>
       {places.rows.map((place) => (
         <PlaceSettings key={place.workspace} place={place} />
@@ -73,7 +73,7 @@ function PlaceSettings({ place }: { readonly place: RolePlaceRow }) {
   const placeName =
     place.path.map((part) => part.name).join(" / ") || place.name;
   return (
-    <Stack gap="small" data-installation-settings-place={place.workspace}>
+    <Stack gap="small" data-plugin-settings-place={place.workspace}>
       <Text>{placeName}</Text>
       {settings.map(({ row, title }) => (
         <SettingsThing
@@ -100,8 +100,8 @@ function SettingsThing({
   return (
     <Stack
       gap="small"
-      data-installation-settings-kind={row.kind}
-      data-installation-settings-thing={row.thing}
+      data-plugin-settings-kind={row.kind}
+      data-plugin-settings-thing={row.thing}
     >
       <Text>{title === row.name ? title : `${title} — ${row.name}`}</Text>
       <ThingPart

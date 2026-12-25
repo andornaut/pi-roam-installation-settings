@@ -4,10 +4,7 @@
 import { plugin } from "@earendil-works/pi-roam/v1";
 
 /** The maker of the plugin's names. */
-export const piRoamInstallationSettingsPlugin = plugin(
-  "pi-roam-plugin-settings",
-);
+export const piRoamPluginSettingsPlugin = plugin("pi-roam-plugin-settings");
 
-/** The central Installation Settings app (`pi-roam-plugin-settings.app`). */
-export const InstallationSettingsApp =
-  piRoamInstallationSettingsPlugin.app("app");
+/** The central Plugin Settings app (`pi-roam-plugin-settings.app`). */
+export const PluginSettingsApp = piRoamPluginSettingsPlugin.app("app");

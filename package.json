@@ -14,8 +14,7 @@
   "keywords": [
     "pi-roam",
     "plugin",
-    "settings",
-    "installation"
+    "settings"
   ],
   "type": "module",
   "exports": {

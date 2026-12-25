@@ -2,6 +2,6 @@
   "$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
   "name": "pi-roam-plugin-settings",
   "version": "0.1.0",
-  "title": "Installation Settings",
+  "title": "Plugin Settings",
   "description": "A central app that reuses every plugin's registered Settings form at the workspace where its thing lives."
 }
